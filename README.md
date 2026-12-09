@@ -1,7 +1,7 @@
 # ktc-dokka
 
 A local Kotlin Toolchain **0.13.0** plugin that generates JVM, Android and Kotlin Multiplatform API documentation and Javadoc archives with
-[Dokka 2.3.0](https://github.com/Kotlin/dokka/releases/tag/v2.3.0).
+[Dokka 2.3.1](https://github.com/Kotlin/dokka/releases/tag/v2.3.1).
 It runs the standalone Dokka CLI and symbol analysis engine in an isolated JVM.
 
 ```sh
@@ -47,7 +47,7 @@ and [plugin API limitations](https://github.com/JetBrains/kotlin-toolchain/blob/
 From your consumer project, use the [ktc-plugins installer](https://github.com/Heapy/ktc-plugins):
 
 ```sh
-./ktc-plugins add Heapy/ktc-dokka --tag v0.5.0 --enable-in library
+./ktc-plugins add Heapy/ktc-dokka --tag v0.5.1 --enable-in library
 ```
 
 Replace `library` with your consumer module path. The root [`ktc-plugin.yaml`](ktc-plugin.yaml)
@@ -152,7 +152,7 @@ fails the task independently of `failOnWarning`; broken signatures cannot count 
 
 - One HTML site and an optional Javadoc archive per main module, with common/shared/platform selectors for KMP. Kotlin KDoc and Java Javadoc are handled by Dokka.
 - Tested with a Kotlin `jvm/lib` consumer, Kotlin 2.4.20, and JVM release 17 on Toolchain 0.13.0.
-- Dokka CLI, base, and **analysis-kotlin-symbols 2.3.0**, with the upstream CLI's HTML dependencies
+- Dokka CLI, base, and **analysis-kotlin-symbols 2.3.1**, with the upstream CLI's HTML dependencies
   (`kotlinx-html-jvm 0.9.1`, `freemarker 2.3.35`). Analysis uses K2; Dokka 2.3 removes the K1 engine.
 - No aggregated multi-module site, cross-site navigation, custom Dokka plugins,
   or publication/deployment command. Native SDK/cinterop documentation is not covered by the maintained tests.

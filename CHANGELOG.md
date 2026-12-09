@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 — 2026-12-09
+
+- Update Dokka CLI, base, and K2 symbol analysis to [2.3.1](https://github.com/Kotlin/dokka/releases/tag/v2.3.1). This fixes Java references to Kotlin classes on the classpath, external links to top-level callables, and KDoc links to constructor parameters.
+
 ## 0.5.0 — 2026-11-08
 
 - Upgrade Dokka CLI, base and K2 symbol analysis from 2.2.0 to 2.3.0, including upstream documentation fixes and dependency security updates.
