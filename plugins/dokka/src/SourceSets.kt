@@ -26,7 +26,7 @@ internal fun prepareSourceSets(project: Path, moduleDir: Path, module: String, o
     runToolchain(project, build, listOf("show", "settings", "-m", module), output.resolve("settings.log"), timeout)
     val targets = Regex("^settings@([A-Za-z0-9+]+):\\s*$", RegexOption.MULTILINE)
         .findAll(output.resolve("settings.log").readText()).flatMap { it.groupValues[1].split('+') }.distinct().toList()
-    check(targets.isNotEmpty()) { "Cannot discover platforms from Kotlin Toolchain 0.13 settings" }
+    check(targets.isNotEmpty()) { "Cannot discover platforms from Kotlin Toolchain 0.14.1 settings" }
     val leafInputs = mutableMapOf<String, CompilationInputs>()
     fun compile(target: String): CompilationInputs = leafInputs.getOrPut(target) {
         val task = compilationTask(target)
@@ -91,7 +91,7 @@ internal data class SourceSetHierarchy(val name: String, val targets: List<Strin
 
 internal fun sourceSetHierarchy(structure: JsonObject, targets: List<String>): List<SourceSetHierarchy> {
     check(structure.getValue("formatVersion").jsonPrimitive.content == "0.3.3") {
-        "Dokka requires Kotlin Toolchain 0.13 project structure format 0.3.3"
+        "Dokka requires Kotlin Toolchain 0.14.1 project structure format 0.3.3"
     }
     val variants = structure.getValue("variants").jsonArray.map { it.jsonObject }
     val ancestry = targets.associateWith { target ->

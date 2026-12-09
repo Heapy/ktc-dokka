@@ -1,6 +1,6 @@
 # ktc-dokka
 
-A local Kotlin Toolchain **0.13.0** plugin that generates JVM, Android and Kotlin Multiplatform API documentation and Javadoc archives with
+A local Kotlin Toolchain **0.14.1** plugin that generates JVM, Android and Kotlin Multiplatform API documentation and Javadoc archives with
 [Dokka 2.3.1](https://github.com/Kotlin/dokka/releases/tag/v2.3.1).
 It runs the standalone Dokka CLI and symbol analysis engine in an isolated JVM.
 
@@ -32,22 +32,22 @@ the archive, removing deleted pages. A failed HTML task fails `dokkaJar` as well
 ### Maven publication integration
 
 **The archive is not automatically attached to `kotlin publish` or `kotlin package`.**
-Kotlin Toolchain 0.13.0 has no public plugin hook for publication artifacts and still generates
+Kotlin Toolchain 0.14.1 has no public plugin hook for publication artifacts and still generates
 its own empty javadoc JAR. Running `dokkaJar` before `publish` does not replace that placeholder.
 This plugin generates documentation artifacts; it does not sign, upload or modify Maven bundles.
 
 A separate publication integration must attach this archive with classifier `javadoc` before
 signing and checksum generation. If a release process replaces the placeholder in a staged
 bundle, it must also regenerate the affected signatures and checksums before uploading.
-See [KTC's publication documentation](https://github.com/JetBrains/kotlin-toolchain/blob/v0.13.0/docs/src/user-guide/publishing.md)
-and [plugin API limitations](https://github.com/JetBrains/kotlin-toolchain/blob/v0.13.0/docs/src/user-guide/plugins/overview.md).
+See [KTC's publication documentation](https://github.com/JetBrains/kotlin-toolchain/blob/v0.14.1/docs/src/user-guide/publishing.md)
+and [plugin API limitations](https://github.com/JetBrains/kotlin-toolchain/blob/v0.14.1/docs/src/user-guide/plugins/overview.md).
 
 ## Install in another project
 
 From your consumer project, use the [ktc-plugins installer](https://github.com/Heapy/ktc-plugins):
 
 ```sh
-./ktc-plugins add Heapy/ktc-dokka --tag v0.5.1 --enable-in library
+./ktc-plugins add Heapy/ktc-dokka --tag v0.6.0 --enable-in library
 ```
 
 Replace `library` with your consumer module path. The root [`ktc-plugin.yaml`](ktc-plugin.yaml)
@@ -156,10 +156,10 @@ fails the task independently of `failOnWarning`; broken signatures cannot count 
   (`kotlinx-html-jvm 0.9.1`, `freemarker 2.3.35`). Analysis uses K2; Dokka 2.3 removes the K1 engine.
 - No aggregated multi-module site, cross-site navigation, custom Dokka plugins,
   or publication/deployment command. Native SDK/cinterop documentation is not covered by the maintained tests.
-- KTC 0.13's public plugin model exposes only JVM sources, and its compile-scope classpath
+- KTC 0.14.1's public plugin model exposes only JVM sources, and its compile-scope classpath
   omits local compilation outputs. This adapter reads versioned compiler input state and the
   publication source-set descriptor after successful KTC tasks. That compatibility layer is
-  deliberately pinned to **0.13.0**; its task names, layouts and state schema must be revalidated
+  deliberately pinned to **0.14.1**; its task names, layouts and state schema must be revalidated
   for a toolchain upgrade. It fails on an unexpected state version. Incremental state is located
   using KTC's exact truncated-prefix/full-key-hash filename format, including long module names.
 - [Dokkatoo](https://github.com/adamko-dev/dokkatoo) is a Gradle integration. This repository uses
@@ -203,9 +203,9 @@ The engine also brings Java Markdown doc comments and `@snippet` support, plus f
 nested typealiases, KLib links, `reified` signatures and inherited accessor documentation.
 
 Upstream references: [Dokka CLI configuration and artifact list](https://kotlinlang.org/docs/dokka-cli.html),
-[Toolchain's upstream Dokka integration](https://github.com/JetBrains/kotlin-toolchain/tree/v0.13.0/build-sources/dokka).
+[Toolchain's upstream Dokka integration](https://github.com/JetBrains/kotlin-toolchain/tree/v0.14.1/build-sources/dokka).
 The incremental-state filename adapter follows
-[KTC's Apache-2.0 IncrementalCache implementation](https://github.com/JetBrains/kotlin-toolchain/blob/v0.13.0/sources/libraries/incremental-cache/src/org/jetbrains/amper/incrementalcache/IncrementalCache.kt).
+[KTC's Apache-2.0 IncrementalCache implementation](https://github.com/JetBrains/kotlin-toolchain/blob/v0.14.1/sources/libraries/incremental-cache/src/org/jetbrains/amper/incrementalcache/IncrementalCache.kt).
 
 Licensed under [Apache-2.0](LICENSE).
 
@@ -279,7 +279,7 @@ Nested compiler builds share one workspace per outer Toolchain build directory.
 Unchanged dependency compilations are reused across modules; every request still runs
 KTC's incremental checks so changed sources and dependencies are rebuilt. Separate outer
 build directories (including `--build-dir`) remain isolated. Concurrent compiler requests
-use KTC 0.13.0's per-task file locks, separate from outer Dokka task locks.
+use KTC 0.14.1's per-task file locks, separate from outer Dokka task locks.
 For large module families, run documentation modules serially within each CI shard to
 bound compiler/Dokka memory, and use separate checkouts/build directories across shards.
 The cache is local build output, not a portable cache to share across projects.

@@ -13,9 +13,9 @@ import kotlin.io.path.isRegularFile
 import kotlin.io.path.name
 import kotlin.io.path.readText
 
-// Everything below depends on Kotlin Toolchain 0.13.0 internals and must be revisited on upgrade.
+// Everything below depends on Kotlin Toolchain 0.14.1 internals and must be revisited on upgrade.
 
-// KTC 0.13 places ${taskOutputDir} at <build>/tasks/<task>. Share dependency compilation
+// KTC 0.14.1 places ${taskOutputDir} at <build>/tasks/<task>. Share dependency compilation
 // across modules in <build>/dokka-model-build, separately from the outer build lock.
 internal fun modelBuildDirectory(taskOutput: Path): Path {
     val tasks = taskOutput.toAbsolutePath().normalize().parent
@@ -27,7 +27,7 @@ internal fun modelBuildDirectory(taskOutput: Path): Path {
 
 internal data class CompilationInputs(val roots: List<Path>, val classpath: List<Path>)
 
-// KTC 0.13.0's IncrementalCache.stateFileFor, state format 6 (Apache-2.0).
+// KTC 0.14.1's IncrementalCache.stateFileFor, state format 6 (Apache-2.0).
 // Copyright 2000-2026 JetBrains s.r.o. and contributors.
 // The hash uses the full task key; the readable prefix alone is neither complete nor unique.
 internal fun compilationStatePath(build: Path, module: String, task: String): Path {
@@ -38,13 +38,13 @@ internal fun compilationStatePath(build: Path, module: String, task: String): Pa
     return build.resolve("incremental.state/$prefix-$hash")
 }
 
-// KTC 0.13 does not expose KMP sources/classpaths through its public plugin API.
+// KTC 0.14.1 does not expose KMP sources/classpaths through its public plugin API.
 // Read the versioned inputs of completed compiler tasks, not a guessed Maven classpath.
 internal fun compilationInputs(build: Path, module: String, task: String): CompilationInputs {
     val state = compilationStatePath(build, module, task)
     check(state.isRegularFile()) { "No KTC compilation state for $module:$task at $state" }
     val json = Json.parseToJsonElement(state.readText()).jsonObject
-    check(json.getValue("codeVersion").jsonPrimitive.content == "0.13.0") { "Dokka's compilation model reader requires Kotlin Toolchain 0.13.0" }
+    check(json.getValue("codeVersion").jsonPrimitive.content == "0.14.1") { "Dokka's compilation model reader requires Kotlin Toolchain 0.14.1" }
     val files = json.strings("inputFiles").map(Path::of).distinct()
     val roots = files.filter { it.name != "resources" && !it.name.startsWith("resources@") && hasSources(it) }
     val classpath = files.filter { path ->
