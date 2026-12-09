@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 — 2026-12-09
+
+- Target Kotlin Toolchain 0.14.1 for documentation generation. Its compilation state still uses format 6 and project structure metadata 0.3.3.
+
 ## 0.5.1 — 2026-12-09
 
 - Update Dokka CLI, base, and K2 symbol analysis to [2.3.1](https://github.com/Kotlin/dokka/releases/tag/v2.3.1). This fixes Java references to Kotlin classes on the classpath, external links to top-level callables, and KDoc links to constructor parameters.
