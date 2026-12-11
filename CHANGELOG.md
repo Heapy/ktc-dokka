@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0 — 2026-12-11
+
+- Declare Kotlin Toolchain 0.14.1 and 0.15.0 as tested versions. Allow other versions when the required build outputs are compatible.
+
 ## 0.6.0 — 2026-12-09
 
 - Target Kotlin Toolchain 0.14.1 for documentation generation. Its compilation state still uses format 6 and project structure metadata 0.3.3.

@@ -324,7 +324,7 @@ temporary("dokka-kmp-integration-") { project ->
     copy(project.resolve("api"), project.resolve("peer"))
     toolchain(project, "do", "dokkaHtml", "-m", "api")
     val modelBuild = project.resolve("build/dokka-model-build")
-    // State files are rewritten only on cache misses in KTC 0.14.1. Compare both
+    // State files are rewritten only on cache misses in KTC 0.15.0. Compare both
     // contents and precise mtimes, so an unnecessary rebuild cannot pass unnoticed.
     fun dependencyState(): Map<String, Pair<String, java.nio.file.attribute.FileTime>> =
         modelBuild.resolve("incremental.state").listFiles()!!.filter {
