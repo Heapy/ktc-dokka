@@ -18,7 +18,7 @@ jobs:
           kotlin-sha256: '7cc140e76daf416a0424a5557f99afd7ca89ebd463ea1101261e3e01c33e75cd'
           java-version: '25'
           distribution: zulu
-      - uses: Heapy/setup-ktc@c87d2a5de48c2e3cea34ab150c808dc3bb318518 # v1.1.1
+      - uses: Heapy/setup-ktc@3ff82d156e51f2a9a5f6d64efe12c3edb7640127 # v1.1.2
         with:
           version: ${{ matrix.ktc }}
       - name: Select project wrapper for this test
